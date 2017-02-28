@@ -6,8 +6,14 @@ There are 2 types of services within a VCC:
 
 ### container local services
 
-These services are started by the _service manager_ local to each container.
+These services are started by the _service manager_ local to each container. For each service, a _target_ is registered with the _service manager_ in order to start the service. A service may have one or more dependencies, whose targets must be met before this service may start.
 
 ### cluster services
 
-A cluster service is a service that is advertised to other containers within a VCC, provided by activation of one or more container local services.
+Each container within a VCC is required to fulfil a _cluster service_. This may represent a role or task, and be fulfilled by activation of one or more _local services_. It can be advertised to other containers within the system, and other containers can include a dependency on an _advertised cluster service_ when launching it's own _local services_.
+
+A single image may also contain definitions for more than one _cluster service_, but each container instance started from such image can only fulfil a single _cluster service_ at a time.
+
+## Typical flow
+
+## Service configuration
