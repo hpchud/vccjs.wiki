@@ -10,6 +10,8 @@ There are three main files that hold this configuration in YAML format.
 - `services.yml`
 - `services-*.yml`
 
+Typically these files are placed in `/etc/vcc` within the container image.
+
 ## `dependencies.yml`
 
 ## `services.yml`
