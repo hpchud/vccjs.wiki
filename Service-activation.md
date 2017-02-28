@@ -1,6 +1,6 @@
 If you haven't already read through the [Architecture overview](https://github.com/hpchud/vccjs/wiki/Architecture-overview) and the [Fat Container](https://github.com/hpchud/vccjs/wiki/Fat-Container) pages, it is recommended to do so.
 
-Containers built using the VCC framework use an _init_ daemon (also referred to as _service manager_) as their entrypoint. This is to facilitate the activation of services, in the correct dependency order, required to support a parallel application.
+Containers built using the VCC framework use the [init8js](https://github.com/joshiggins/init8js) daemon (also referred to as _service manager_) as their entrypoint. This is to facilitate the activation of services, in the correct dependency order, required to support a parallel application.
 
 There are 2 types of services within a VCC:
 
