@@ -16,4 +16,8 @@ A single image may also contain definitions for more than one _cluster service_,
 
 ## Typical flow
 
+![flow chart diagram showing boot process of a vcc](https://raw.githubusercontent.com/hpchud/vccjs/master/assets/init.png)
+
 ## Service configuration
+
+See the page [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets) to learn how to configure the services within a VCC.
