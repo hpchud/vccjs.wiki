@@ -81,6 +81,24 @@ A type of `shell` should be used for one shot scripts. A log file will also be w
 
 `restart_limit` instructs the service manager to attempt to restart the service the indicated number of times. A value of `-1` indicates that the service should always be restarted. This field is only valid for a `daemon` type.
 
-Finally, and most importantly, the PBS server states that it requires the `trqauthd` service to be started before it can start.
+Finally, and most importantly, the PBS server states that it requires the `trqauthd` service to be started before it can start. Only other _local services_ can be included on this line.
 
 If a service block does not define any `requires` it will be triggered to start as soon as possible, usually soon after the _service manager_ has started.
+
+### Multiple `requires`
+
+Multiple `requires` can be specified as a comma separated list, _not in regular YML list syntax_.
+
+### Including a shell script inline
+
+A shell script may be included in the YAML service file itself using the following syntax
+
+```
+testscript:
+    type: shell
+    script : |
+        echo this is a script
+        # you can have multiple lines
+        rm -rf /tmp/*
+    requires: filesystem
+```
