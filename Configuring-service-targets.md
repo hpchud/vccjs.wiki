@@ -6,6 +6,12 @@ The ability to control service activation in this way is one of the key features
 
 There are three main files that hold this configuration in YAML format.
 
-- dependencies.yml
-- services.yml
-- services-*.yml
+- `dependencies.yml`
+- `services.yml`
+- `services-*.yml`
+
+## `dependencies.yml`
+
+## `services.yml`
+
+## `services-*.yml`
