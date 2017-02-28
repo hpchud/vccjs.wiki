@@ -14,6 +14,12 @@ Typically these files are placed in `/etc/vcc` within the container image.
 
 ## `dependencies.yml`
 
+A `dependencies.yml` file needs to describe the following:
+
+- which _cluster services_ can be provided by the container image
+- for each _cluster service_, the _local service_ targets that must be fulfilled in order to advertise it to other containers as being ready
+- for each _cluster service_, a list of dependent _cluster services_ that the _service manager_ will wait for before starting it's own _local service_ targets.
+
 ## `services.yml`
 
 ## `services-*.yml`
