@@ -12,6 +12,6 @@ Optionally, a _Software Defined Network_ can be established to define the bounda
 
 One of the main design considerations of the VCC is to include the discovery and contextual configuration _within the system of containers itself_, rather than rely on an external service such as Kubernetes, Docker Swarm, etc, to provide this. This promotes a high level of portability for environments created using VCC between different kinds of host systems.
 
-That's not to say that the VCC containers themselves cannot be orchestrated by another service... in fact, this is encouraged and is one of the powerful aspects of the design.
+That's not to say that the VCC containers themselves cannot be orchestrated by another service... in fact, this is encouraged and is one of the powerful aspects of the design - only a minimal amount of information is required to deploy the containers (resource).
 
 The Fat Container Implementation page covers in detail the services that facilitate this within the VCC framework.
