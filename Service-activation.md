@@ -1,3 +1,3 @@
-If you haven't already read through the Architecture overview and the Fat Containers pages, it is recommended to do so!
+If you haven't already read through the [Architecture overview](https://github.com/hpchud/vccjs/wiki/Architecture-overview) and the [Fat Container](https://github.com/hpchud/vccjs/wiki/Fat-Container) pages, it is recommended to do so.
 
-As you know, containers built using the VCC framework use a _service manager_ as their entrypoint.
+Containers built using the VCC framework use a _service manager_ as their entrypoint.
