@@ -119,8 +119,6 @@ In your customised `services-*.yml` files, any target that you want to delay sta
 
 The `clusterwatcher` and `registertargets` services must be run once all the targets related to the _cluster service_ (in the `services-*.yml` file) are ready. Therefore, one of your targets must provide this virtual target.
 
-For example, this _target block_ will wait for all dependent _cluster services_ to be ready, and provide the `clustertargets` target to indicate that this container is now ready.
-
 ```
 myservice:
     type: daemon
@@ -128,3 +126,5 @@ myservice:
     depends: clusterstart
     provides: clustertargets
 ```
+
+For example, this _target block_ will wait for all dependent _cluster services_ to be ready, and provide the `clustertargets` target (once the `myservice` has started) to indicate that this container is now ready. The _service manager_ will proceed to launch `registertargets` to advertise the container's _cluster service_, if applicable.
