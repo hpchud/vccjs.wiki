@@ -20,4 +20,6 @@ echo $1 > /var/spool/torque/server_name
 
 to set the server name for the Torque/PBS mom client (from [hooks/headnode.sh](https://github.com/hpchud/vcc-torque/blob/master/hooks/headnode.sh))
 
+**A _service hook_ is executed whenever the provider of a _cluster service_ changes**
+
 ## cluster hooks
