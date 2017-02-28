@@ -10,7 +10,7 @@ These services are started by the _service manager_ local to each container. For
 
 ### cluster services
 
-Each container within a VCC is required to fulfil a _cluster service_. This may represent a role or task, and be fulfilled by activation of one or more _local services_. It can be advertised to other containers within the system, and other containers can include a dependency on an _advertised cluster service_ when launching it's own _local services_.
+Each container within a VCC is required to provide a _cluster service_. This may represent a role or task, and be fulfilled by activation of one or more _local services_. It can be advertised to other containers within the system, and other containers can include a dependency on an _advertised cluster service_ when launching it's own _local services_.
 
 A single image may also contain definitions for more than one _cluster service_, but each container instance started from such an image can only fulfil a single _cluster service_ at a time.
 
