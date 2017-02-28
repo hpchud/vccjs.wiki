@@ -14,7 +14,7 @@ This is usually referred to as a "fat" container, because it provides some syste
 
 A container built using the VCC framework contains
 
-- An init daemon
+- An init daemon for [service activation](https://github.com/hpchud/vccjs/wiki/Service-activation)
 - Several daemons to perform discovery and contextual configuration
 - Services and middleware required to support the target application
 - The target application itself
