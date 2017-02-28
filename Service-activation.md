@@ -31,6 +31,8 @@ At the same time, a second container launched for the `workernode` _cluster serv
 
 In both instances, the `clusterwatcher` daemon monitors the state of the VCC once the initial configuration is complete, in order to re-evaluate the context - such as if the container providing the `headnode` _cluster service_ changes - and perform the appropriate configuration without having to destroy the entire system and start again.
 
+This configuration is performed by the way of _hooks_. See the page on [Hooks](https://github.com/hpchud/vccjs/wiki/Hooks) to find out when they run and how to write them.
+
 ## Service configuration
 
 See the page [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets) to learn how to configure the services within a VCC.
