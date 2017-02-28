@@ -23,6 +23,12 @@ This example shows the init process of the [vcc-torque](https://github.com/hpchu
 
 ![flow chart diagram showing boot process of a vcc](https://raw.githubusercontent.com/hpchud/vccjs/master/assets/init.png)
 
+When launching the `headnode` container, this _cluster service_ has no dependencies, so the `wait4deps` service does not block and returns immediately. It then proceeds to launch only the targets associated with the `headnode` _cluster service_.
+
+Once these targets are ready, the `registerservice` _local service_ is responsible for advertising to the discovery service that the _cluster service_ for `headnode` is now ready.
+
+At the same time, a second container launched for the `workernode` _cluster service_, will block on `wait4deps` until the first container has advertised that the `headnode` _cluster service_  is ready. It will then continue to launch the targets associated with the `workernode`.
+
 ## Service configuration
 
 See the page [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets) to learn how to configure the services within a VCC.
