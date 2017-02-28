@@ -8,6 +8,13 @@ However, the purpose of the VCC framework is to support parallel applications th
 
 It would be unreasonable, from a portability and reproducibility aspect, to require the host system to provide these services.
 
+This is usually referred to as a "fat" container, because it provides some system functions in addition to the application that is being containerised.
+
 ---
 
-The is usually referred to as a "fat" container, because it provides some system functions in addition to the application that is being containerised.
+A container built using the VCC framework contains
+
+- An init daemon
+- Several daemons to perform discovery and contextual configuration
+- Services and middleware required to support the target application
+- The target application itself
