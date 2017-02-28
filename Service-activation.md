@@ -4,7 +4,7 @@ Containers built using the VCC framework use the [init8js](https://github.com/jo
 
 There are 2 types of services within a VCC:
 
-### container local services
+### local services
 
 These services are started by the _service manager_ local to each container. For each service, a _target_ is registered with the _service manager_ in order to start the service. A service may have one or more dependencies, whose targets must be met before this service may start.
 
