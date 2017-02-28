@@ -57,3 +57,30 @@ This allows a container to be created that supports more than 1 _cluster service
 This is where the main logic of setting up the environment in order to support the target application for a VCC should be performed. In the [vcc-torque](https://github.com/hpchud/vcc-torque) example referred to throughout this documentation, there are service files to set up the Torque/PBS server and client for a `headnode` and `workernode` _cluster service_ respectively.
 
 ## _Local service_ target definition format
+
+The `services.yml` and `services-*.yml` files are YAML documents containing a series of _target blocks_. A _target block_ looks like
+
+```
+pbs_server:
+    type: daemon
+    exec: /usr/sbin/pbs_server -D
+    restart_limit: -1
+    requires: trqauthd
+```
+
+In this example, the service is the PBS server daemon. 
+
+Possible `type`s are 
+
+- daemon
+- shell
+
+A type of `daemon` will cause the service manager to write a pid file and log files to the appropriate locations, usually `/run` and `/var/log` respectively.
+
+A type of `shell` should be used for one shot scripts. A log file will also be written to `/var/log`.
+
+`restart_limit` instructs the service manager to attempt to restart the service the indicated number of times. A value of `-1` indicates that the service should always be restarted. This field is only valid for a `daemon` type.
+
+Finally, and most importantly, the PBS server states that it requires the `trqauthd` service to be started before it can start.
+
+If a service block does not define any `requires` it will be triggered to start as soon as possible, usually soon after the _service manager_ has started.
