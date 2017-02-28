@@ -44,7 +44,7 @@ A container started for `workernode` will depend on the `headnode` _cluster serv
 
 This is the main configuration for _local service_ targets. It should contain common services that should be started regardless of the image's role or selected _cluster service_ (in the case of an image providing more than 1 _cluster service_).
 
-At a minimum, it should contain the VCC daemons. An example [`services.yml`](https://github.com/hpchud/vccjs/blob/master/services.yml) can be found in this repository.
+At a minimum, it should contain the VCC daemons. A reference [`services.yml`](https://github.com/hpchud/vccjs/blob/master/services.yml) can be found in this repository.
 
 ## `services-*.yml`
 
@@ -101,4 +101,30 @@ testscript:
         # you can have multiple lines
         rm -rf /tmp/*
     requires: filesystem
+```
+
+## `clusterstart` and `clustertargets` virtual targets
+
+The reference [`services.yml`](https://github.com/hpchud/vccjs/blob/master/services.yml) contains two targets that are not related directly to a service.
+
+If you are using this `services.yml`, you must make sure these two targets are handled correctly.
+
+### `clusterstart`
+
+This target is provided by the `wait4deps` service, and is fulfilled once all _cluster service_ dependencies are ready.
+
+In your customised `services-*.yml` files, any target that you want to delay starting until _cluster service_ dependencies are ready must depend on the `clusterstart` target.
+
+### `clustertargets`
+
+The `clusterwatcher` and `registertargets` services must be run once all the targets related to the _cluster service_ (in the `services-*.yml` file) are ready. Therefore, one of your targets must provide this virtual target.
+
+For example, this _target block_ will wait for all dependent _cluster services_ to be ready, and provide the `clustertargets` target to indicate that this container is now ready.
+
+```
+myservice:
+    type: daemon
+    exec: /usr/sbin/myservice
+    depends: clusterstart
+    provides: clustertargets
 ```
