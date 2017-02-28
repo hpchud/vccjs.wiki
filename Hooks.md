@@ -12,12 +12,12 @@ _Service hooks_ are executed in each container when the provider of a [_cluster 
 
 When the hook is executed, the first argument to the script contains the name of the container providing the related _cluster service_.
 
-For example, in [vcc-torque] each `workernode` container depends on a `headnode` _cluster service_. A _service hook_ for the `headnode` service includes the directive
+For example, in [vcc-torque](https://github.com/hpchud/vcc-torque) each `workernode` container depends on a `headnode` _cluster service_. A _service hook_ for the `headnode` service includes the directive
 
 ```
 echo $1 > /var/spool/torque/server_name
 ```
 
-to set the server name for the Torque/PBS mom client.
+to set the server name for the Torque/PBS mom client (from [hooks/headnode.sh](https://github.com/hpchud/vcc-torque/blob/master/hooks/headnode.sh))
 
 ## cluster hooks
