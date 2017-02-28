@@ -1,3 +1,5 @@
 Welcome to the vccjs wiki!
 
-This wiki provides the user and technical documentation for those wishing to use or develop with the VCC framework.
+This wiki provides the technical documentation for those wishing to develop with the VCC framework.
+
+For end user instructions on how to use an image that has been built with the VCC framework, please refer to the documentation for that image.
