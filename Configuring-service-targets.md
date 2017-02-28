@@ -128,3 +128,12 @@ myservice:
 ```
 
 For example, this _target block_ will wait for all dependent _cluster services_ to be ready, and provide the `clustertargets` target (once the `myservice` has started) to indicate that this container is now ready. The _service manager_ will proceed to launch `registertargets` to advertise the container's _cluster service_, if applicable.
+
+Where multiple targets must be ready, one can create a "dummy" target which depends on the others as demonstrated in [vcc-torque/services-headnode.yml](https://github.com/hpchud/vcc-torque/blob/master/services-headnode.yml):
+
+```
+clustertargets:
+    type: shell
+    exec: "/bin/true"
+    requires: pbs_server, sshd
+```
