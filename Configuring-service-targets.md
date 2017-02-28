@@ -42,4 +42,18 @@ A container started for `workernode` will depend on the `headnode` _cluster serv
 
 ## `services.yml`
 
+This is the main configuration for _local service_ targets. It should contain common services that should be started regardless of the image's role or selected _cluster service_ (in the case of an image providing more than 1 _cluster service_).
+
+At a minimum, it should contain the VCC daemons. An example [`services.yml`](https://github.com/hpchud/vccjs/blob/master/services.yml) can be found in this repository.
+
 ## `services-*.yml`
+
+Additional _local service_ configuration files can also be placed in `/etc/vcc` following the naming convention `services-*.yml`, where `*` is replaced with the name of a _cluster service_ defined in the `dependencies.yml`.
+
+The appropriate service file will be processed based on which _cluster service_ the image is currently providing, and the targets contained within it processed **once any dependent _cluster services_ are ready**.
+
+This allows a container to be created that supports more than 1 _cluster service_ within the same image, by starting different services depending on what is requested by the user.
+
+This is where the main logic of setting up the environment in order to support the target application for a VCC should be performed. In the [vcc-torque](https://github.com/hpchud/vcc-torque) example referred to throughout this documentation, there are service files to set up the Torque/PBS server and client for a `headnode` and `workernode` _cluster service_ respectively.
+
+## _Local service_ target definition format
