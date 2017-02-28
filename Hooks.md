@@ -26,6 +26,6 @@ to set the server name for the Torque/PBS mom client (from [hooks/headnode.sh](h
 
 A VCC can be comprised of one or more linked containers, running either on the same or different host machines.
 
-**_Cluster hooks_ are executed whenever containers are added or removed from the VCC.**
+**_Cluster hooks_ are executed whenever containers are added or removed from a running VCC.**
 
 These can be used to configure services that need to know about the layout of the containers, such as job managers or schedulers. In the [vcc-torque](https://github.com/hpchud/vcc-torque), there is a _cluster hook_ to regenerate the Torque/PBS server's list of nodes when worker node containers are added or removed ([hooks/pbsnodes.sh](https://github.com/hpchud/vcc-torque/blob/master/hooks/pbsnodes.sh)).
