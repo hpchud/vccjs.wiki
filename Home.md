@@ -8,7 +8,7 @@ The best place to start is the [Architecture overview](https://github.com/hpchud
 
 To jump straight into building a container using the VCC, go to [Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image).
 
-If you are looking to try out or test the VCC, look at the main README.md file in this repository.
+If you are looking to try out or test the VCC, look at the main [README](https://github.com/hpchud/vccjs/blob/master/README.md).
 
 ## Main topics
 
