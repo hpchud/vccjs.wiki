@@ -28,7 +28,7 @@ If you are looking to try out or test the VCC, look at the main [README](https:/
 
 ## Internals
 
-[clusternet(https://github.com/hpchud/vccjs/wiki/clusternet)
+[clusternet](https://github.com/hpchud/vccjs/wiki/clusternet)
 
 [clusterdns](https://github.com/hpchud/vccjs/wiki/clusterdns)
 
