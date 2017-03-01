@@ -21,3 +21,9 @@ Each container will register it's IP address under the `/cluster/*/hosts` direct
 ### `/cluster/*/services`
 
 Each container providing a _cluster service_ will register it once it is ready under the `/cluster/*/services` directory, with the key being the name of the _cluster service_, and the value being the hostname of the container providing the service.
+
+## High availability discovery
+
+The `hpchud/vcc-discovery` deploys a single instance of the discovery service. For now, if you need high availability, you must set up an etcd cluster on your own.
+
+Don't worry, this is easy! See the documentation for [Running etcd under Docker](https://coreos.com/etcd/docs/latest/v2/docker_guide.html).
