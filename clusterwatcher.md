@@ -27,3 +27,5 @@ The default poll interval is `5000ms`, and the cluster must not change for `1000
 When the cluster is settled, `runClusterHooks` will be called.
 
 Once the hooks are complete, a timeout will be dispatched to call `watchCluster` at the next poll interval.
+
+> The change notification method is not included in the `v1.0` release.
