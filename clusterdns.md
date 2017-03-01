@@ -22,7 +22,7 @@ Send the response to the client.
 
 Use a local cache to lookup this request.
 
-## getFromKV
+## getFromKV()
 
 Use the discovery key-value store to lookup this request.
 
