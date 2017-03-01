@@ -24,7 +24,7 @@ The default poll time is `2000ms`.
 
 A utility function to run a _cluster hook_ with basic error handling and output logging.
 
-The hostname of the container providing the related _cluster service_ will be supplied as the first argument.
+The hostname of the container providing the related _cluster service_ will be supplied as the first argument to the hook script.
 
 ## runServiceHooks()
 
