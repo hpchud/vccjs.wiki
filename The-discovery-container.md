@@ -1,0 +1,1 @@
+What does the discovery container really do?
