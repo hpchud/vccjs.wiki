@@ -8,6 +8,8 @@ It listens on port 53.
 
 This function dispatches a timeout to register the container on the discovery service with a refresh TTL of 60s.
 
+The hostname and IP is read from the `/etc/init.yml` file. 
+
 ## prependResolv()
 
 Prepend `nameserver 127.0.0.1` to the system wide `/etc/resolv.conf`.
