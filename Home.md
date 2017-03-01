@@ -7,3 +7,17 @@ For end user instructions on how to use an image that has been built with the VC
 The best place to start is the [Architecture overview](https://github.com/hpchud/vccjs/wiki/Architecture-overview).
 
 To jump straight into building a container using the VCC, start here.
+
+## Main topics
+
+[Architecture overview](https://github.com/hpchud/vccjs/wiki/Architecture-overview)
+
+[Fat Container](https://github.com/hpchud/vccjs/wiki/Fat-Container)
+
+[Service activation](https://github.com/hpchud/vccjs/wiki/Service-activation)
+
+[Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets)
+
+[Hooks](https://github.com/hpchud/vccjs/wiki/Hooks)
+
+[Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image)
