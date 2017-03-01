@@ -1,3 +1,5 @@
+[Home](https://github.com/hpchud/vccjs/wiki)
+
 ## Main topics
 
 [Architecture overview](https://github.com/hpchud/vccjs/wiki/Architecture-overview)
