@@ -21,3 +21,17 @@ To jump straight into building a container using the VCC, start here.
 [Hooks](https://github.com/hpchud/vccjs/wiki/Hooks)
 
 [Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image)
+
+## Reference
+
+clusternet
+
+clusterdns
+
+loadtargets
+
+wait4deps
+
+registerservice
+
+clusterwatcher
