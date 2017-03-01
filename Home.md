@@ -28,14 +28,14 @@ If you are looking to try out or test the VCC, look at the main [README](https:/
 
 ## Internals
 
-clusternet
+[clusternet(https://github.com/hpchud/vccjs/wiki/clusternet)
 
-clusterdns
+[clusterdns](https://github.com/hpchud/vccjs/wiki/clusterdns)
 
-loadtargets
+[loadtargets](https://github.com/hpchud/vccjs/wiki/loadtargets)
 
-wait4deps
+[wait4deps](https://github.com/hpchud/vccjs/wiki/wait4deps)
 
-registerservice
+[registerservice](https://github.com/hpchud/vccjs/wiki/registerservice)
 
-clusterwatcher
+[clusterwatcher](https://github.com/hpchud/vccjs/wiki/clusterwatcher)
