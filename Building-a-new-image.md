@@ -14,9 +14,15 @@ An example [`init.yml`](https://github.com/hpchud/vccjs/blob/master/init.yml) is
 
 ## 4. Copy the reference `services.yml` file
 
+This file defines common targets that must be loaded for any _cluster service_. See [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets).
+
 ## 5. Create the `dependencies.yml` file
 
+This file defines the available _cluster services_, which _local services_ must be fulfilled to provide them, and any dependencies on _cluster services_ from other containers. See [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets).
+
 ## 5. Customise your own `services-*.yml` file(s)
+
+This file defines targets specific to a particular _cluster service_ that must be loaded once other _cluster service_ dependencies are satisfied. See [Configuring service targets](https://github.com/hpchud/vccjs/wiki/Configuring-service-targets).
 
 ## 6. Create the hooks
 
