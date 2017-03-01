@@ -24,6 +24,8 @@ If you are looking to try out or test the VCC, look at the main [README](https:/
 
 [Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image)
 
+[The discovery container](https://github.com/hpchud/vccjs/wiki/The-discovery-container)
+
 ## Internals
 
 clusternet
