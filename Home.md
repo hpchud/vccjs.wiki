@@ -22,7 +22,7 @@ To jump straight into building a container using the VCC, start here.
 
 [Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image)
 
-## Reference
+## Internals
 
 clusternet
 
