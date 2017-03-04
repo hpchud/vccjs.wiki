@@ -1,3 +1,16 @@
-## Description
+<a name="module_registerservice"></a>
 
-`registerservice` is responsible for writing the current hostname to the `/cluster/*/services/<cluster service>` key with a refresh TTL of 60s.
+## registerservice
+Register service module
+
+<a name="module_registerservice.registerService"></a>
+
+### registerservice.registerService(config)
+Register the cluster service, if local service providers are configured
+
+**Kind**: static method of <code>[registerservice](#module_registerservice)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| config | <code>Object</code> | A configuration object (usually loaded from vccutil.GetConfig) |
+

@@ -1,39 +1,108 @@
-## Description
+<a name="ClusterDNS"></a>
 
-`clusterdns` implements a simple DNS server backed using data from the discovery key-value service. It is also responsible for registering a container's hostname and IP with the discovery service.
+## ClusterDNS
+**Kind**: global class  
 
-It listens on port 53.
+* [ClusterDNS](#ClusterDNS)
+    * [new ClusterDNS(config)](#new_ClusterDNS_new)
+    * [.registerName()](#ClusterDNS+registerName) ⇒ <code>Promise</code>
+    * [.prependResolv()](#ClusterDNS+prependResolv) ⇒ <code>Promise</code>
+    * [.completeQuery(raddress, qname, res)](#ClusterDNS+completeQuery)
+    * [.getFromCache(qname)](#ClusterDNS+getFromCache) ⇒ <code>Promise</code>
+    * [.getFromKV(type, qname)](#ClusterDNS+getFromKV) ⇒ <code>Promise</code>
+    * [.handleQuery(req, res)](#ClusterDNS+handleQuery)
+    * [.handleError(err)](#ClusterDNS+handleError)
+    * [.listen(port)](#ClusterDNS+listen)
 
-## registerName()
+<a name="new_ClusterDNS_new"></a>
 
-This function dispatches a timeout to register the container on the discovery service with a refresh TTL of 60s.
+### new ClusterDNS(config)
+The ClusterDNS server
 
-The hostname and IP is read from the `/etc/init.yml` file. 
 
-## prependResolv()
+| Param | Type | Description |
+| --- | --- | --- |
+| config | <code>Object</code> | A configuration object (usually loaded from vccutil.GetConfig) |
 
-Prepend `nameserver 127.0.0.1` to the system wide `/etc/resolv.conf`.
+<a name="ClusterDNS+registerName"></a>
 
-## completeQuery()
+### clusterDNS.registerName() ⇒ <code>Promise</code>
+Dispatch a timeout to register our hostname in the discovery KV store every 60s
 
-Send the response to the client.
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+<a name="ClusterDNS+prependResolv"></a>
 
-## getFromCache()
+### clusterDNS.prependResolv() ⇒ <code>Promise</code>
+Prepend nameserver 127.0.0.1 to the /etc/resolv.conf file
 
-> Not implemented.
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+<a name="ClusterDNS+completeQuery"></a>
 
-Use a local cache to lookup this request.
+### clusterDNS.completeQuery(raddress, qname, res)
+Complete a DNS query
 
-## getFromKV()
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
 
-Use the discovery key-value store to lookup this request.
+| Param | Type | Description |
+| --- | --- | --- |
+| raddress | <code>String</code> | The address we looked up |
+| qname | <code>String</code> | The name from the question |
+| res | <code>Object</code> | The response object |
 
-## handleQuery()
+<a name="ClusterDNS+getFromCache"></a>
 
-Service a DNS query. Calls `getFrom*` functions in parallel, will use the first to reply to call `completeQuery`.
+### clusterDNS.getFromCache(qname) ⇒ <code>Promise</code>
+Lookup a record from the local cache - Not implemented
 
-The possible lookup options are
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
 
-- hostname as supplied by client
-- hostname prepended with `vnode_`
-- query string is a service name, not a hostname, in which case lookup the IP of the container providing the named service
+| Param | Type | Description |
+| --- | --- | --- |
+| qname | <code>String</code> | The name from the question |
+
+<a name="ClusterDNS+getFromKV"></a>
+
+### clusterDNS.getFromKV(type, qname) ⇒ <code>Promise</code>
+Lookup a record from the discovery KV store
+
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| type | <code>String</code> | Either "host" or "service" indicating if the name to lookup is a hostname or service name |
+| qname | <code>String</code> | The name from the question |
+
+<a name="ClusterDNS+handleQuery"></a>
+
+### clusterDNS.handleQuery(req, res)
+Handle a query from the server
+
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| req | <code>Object</code> | The request object |
+| res | <code>Object</code> | The response object |
+
+<a name="ClusterDNS+handleError"></a>
+
+### clusterDNS.handleError(err)
+Handle an error binding the server
+
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| err | <code>Object</code> | The error object |
+
+<a name="ClusterDNS+listen"></a>
+
+### clusterDNS.listen(port)
+Start the server listening
+
+**Kind**: instance method of <code>[ClusterDNS](#ClusterDNS)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| port | <code>Number</code> | The port to listen on |
+

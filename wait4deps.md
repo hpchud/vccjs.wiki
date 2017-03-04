@@ -1,31 +1,83 @@
-## Description
+<a name="Wait4Deps"></a>
 
-`wait4deps` is responsible for
+## Wait4Deps
+**Kind**: global class  
 
-- reading the `dependencies.yml` file
-- blocking the _service manager_ until any dependent _cluster services_ are ready
-- executing the first run of the _hooks_ for any dependent _cluster services_
+* [Wait4Deps](#Wait4Deps)
+    * [new Wait4Deps(config)](#new_Wait4Deps_new)
+    * [.readDependencies()](#Wait4Deps+readDependencies) ⇒ <code>Promise</code>
+    * [.getServiceFromKV(service)](#Wait4Deps+getServiceFromKV) ⇒ <code>Promise</code>
+    * [.waitForDependencies()](#Wait4Deps+waitForDependencies) ⇒ <code>Promise</code>
+    * [.runHook(service, host)](#Wait4Deps+runHook) ⇒ <code>Promise</code>
+    * [.runServiceHooks()](#Wait4Deps+runServiceHooks) ⇒ <code>Promise</code>
+    * [.writeConfig(address)](#Wait4Deps+writeConfig) ⇒ <code>Promise</code>
+    * [.main()](#Wait4Deps+main)
 
-## readDependencies()
+<a name="new_Wait4Deps_new"></a>
 
-Read the `/etc/vcc/dependencies.yml` file and perform basic syntax checking.
+### new Wait4Deps(config)
+Wait for cluster service dependencies
 
-## getServiceFromKV()
 
-Get the status of a _cluster service_ from the discovery key-value service.
+| Param | Type | Description |
+| --- | --- | --- |
+| config | <code>Object</code> | A configuration object (usually loaded from vccutil.GetConfig) |
 
-## waitForDependencies()
+<a name="Wait4Deps+readDependencies"></a>
 
-The blocking loop that waits for _cluster services_ to become ready. This is implemented as a promise/poll function, not a real blocking loop.
+### wait4Deps.readDependencies() ⇒ <code>Promise</code>
+Read the dependencies.yml file and process cluster service dependencies and local service providers
 
-The default poll time is `2000ms`.
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
+<a name="Wait4Deps+getServiceFromKV"></a>
 
-## runHook()
+### wait4Deps.getServiceFromKV(service) ⇒ <code>Promise</code>
+Get a cluster service provider from the discovery KV store
 
-A utility function to run a _cluster hook_ with basic error handling and output logging.
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
 
-The hostname of the container providing the related _cluster service_ will be supplied as the first argument to the hook script.
+| Param | Type | Description |
+| --- | --- | --- |
+| service | <code>String</code> | cluster service name |
 
-## runServiceHooks()
+<a name="Wait4Deps+waitForDependencies"></a>
 
-Dispatch calls to `runHook` in parallel for each hook that we need to run, return once all hooks are finished.
+### wait4Deps.waitForDependencies() ⇒ <code>Promise</code>
+Wait for the providers of dependent cluster services to become ready
+
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
+<a name="Wait4Deps+runHook"></a>
+
+### wait4Deps.runHook(service, host) ⇒ <code>Promise</code>
+Utility function to run a service hook with error handling and output logging
+
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| service | <code>String</code> | cluster service name |
+| host | <code>String</code> | hostname of the provider for this cluster service |
+
+<a name="Wait4Deps+runServiceHooks"></a>
+
+### wait4Deps.runServiceHooks() ⇒ <code>Promise</code>
+Dispatch calls to runHook() in parallel, resolve once all hooks are finished
+
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
+<a name="Wait4Deps+writeConfig"></a>
+
+### wait4Deps.writeConfig(address) ⇒ <code>Promise</code>
+Write a new version of the system config file (loaded by subsequent modules)
+
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
+
+| Param | Type | Description |
+| --- | --- | --- |
+| address | <code>String</code> | The determined IP address |
+
+<a name="Wait4Deps+main"></a>
+
+### wait4Deps.main()
+The main function to call if we are loaded as a daemon
+
+**Kind**: instance method of <code>[Wait4Deps](#Wait4Deps)</code>  
