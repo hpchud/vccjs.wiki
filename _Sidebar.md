@@ -16,7 +16,7 @@
 
 [The discovery container](https://github.com/hpchud/vccjs/wiki/The-discovery-container)
 
-## Internals
+## API Docs
 
 [clusternet](https://github.com/hpchud/vccjs/wiki/clusternet)
 
