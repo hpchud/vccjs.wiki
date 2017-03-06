@@ -1,31 +1,56 @@
-## Description
+<a name="ClusterWatcher"></a>
 
-`clusterwatcher` continually monitors the state of containers within a VCC, either using a polling or change event notification method.
+## ClusterWatcher
+**Kind**: global class  
 
-Usually, the polling method is the most efficient as for large cluster sizes a constant stream of change notifications can be generated, causing the cluster to never settle.
+* [ClusterWatcher](#ClusterWatcher)
+    * [new ClusterWatcher(config)](#new_ClusterWatcher_new)
+    * [.writeHosts(hosts)](#ClusterWatcher+writeHosts) ⇒ <code>Promise</code>
+    * [.runHook(script)](#ClusterWatcher+runHook) ⇒ <code>Promise</code>
+    * [.runClusterHooks()](#ClusterWatcher+runClusterHooks) ⇒ <code>Promise</code>
+    * [.watchCluster()](#ClusterWatcher+watchCluster)
 
-When containers are added or removed from the VCC, the _cluster hooks_ will be executed in order to perform any contextual (re-)configuration required.
+<a name="new_ClusterWatcher_new"></a>
 
-## writeHosts()
+### new ClusterWatcher(config)
+The ClusterWatcher
 
-Create a `/etc/hosts.vcc` file in the same format as `/etc/hosts` based on the discovered containers within the VCC.
 
-## runHook()
+| Param | Type | Description |
+| --- | --- | --- |
+| config | <code>Object</code> | A configuration object (usually loaded from vccutil.GetConfig) |
 
-A utility function to run a _service hook_ with basic error handling and output logging.
+<a name="ClusterWatcher+writeHosts"></a>
 
-## runClusterHooks()
+### clusterWatcher.writeHosts(hosts) ⇒ <code>Promise</code>
+Write the list of hosts to /etc/hosts.vcc in the same format as /etc/hosts
 
-Dispatch calls to runHook in parallel for each hook that we need to run, return once all hooks are finished.
+**Kind**: instance method of <code>[ClusterWatcher](#ClusterWatcher)</code>  
 
-## watchCluster()
+| Param | Type | Description |
+| --- | --- | --- |
+| hosts | <code>Object</code> | An object consisting of host/IP key/value pairs |
 
-The main loop to poll the discovery key-value store.
+<a name="ClusterWatcher+runHook"></a>
 
-The default poll interval is `5000ms`, and the cluster must not change for `10000ms` to be considered settled. 
+### clusterWatcher.runHook(script) ⇒ <code>Promise</code>
+Utility function to run a cluster hook with error handling and output logging
 
-When the cluster is settled, `runClusterHooks` will be called.
+**Kind**: instance method of <code>[ClusterWatcher](#ClusterWatcher)</code>  
 
-Once the hooks are complete, a timeout will be dispatched to call `watchCluster` at the next poll interval.
+| Param | Type | Description |
+| --- | --- | --- |
+| script | <code>String</code> | The path to the shell script to run |
 
-> The change notification method is not included in the `v1.0` release.
+<a name="ClusterWatcher+runClusterHooks"></a>
+
+### clusterWatcher.runClusterHooks() ⇒ <code>Promise</code>
+Dispatch calls to runHook() in parallel, resolve once all hooks are finished
+
+**Kind**: instance method of <code>[ClusterWatcher](#ClusterWatcher)</code>  
+<a name="ClusterWatcher+watchCluster"></a>
+
+### clusterWatcher.watchCluster()
+The main loop to watch the discovery KV store for changes
+
+**Kind**: instance method of <code>[ClusterWatcher](#ClusterWatcher)</code>  
