@@ -26,4 +26,6 @@ This file defines targets specific to a particular _cluster service_ that must b
 
 ## 6. Create the hooks
 
+The hooks are shell scripts that must be run whenever containers are added or removed from the cluster, or when the provider of a particular service within the cluster changes. See the page on [Hooks](https://github.com/hpchud/vccjs/wiki/Hooks). You will need to think about how your application or middleware that will run inside the container is configured, what configuration options must be changed, and build scripts in order to automate that process based on the different events.
+
 ## 7. Set your container's entrypoint
