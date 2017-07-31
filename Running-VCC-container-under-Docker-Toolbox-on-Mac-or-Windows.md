@@ -112,6 +112,11 @@ ping 192.168.0.10
 
 # Repeat for other nodes
 
-Repeat the configuration from [Install Docker Toolbox](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#install-docker-toolbox) to [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) for each node.
+Repeat the configuration so far for each node.
+
+1. [Install Docker Toolbox](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#install-docker-toolbox)
+2. [Change the VM settings](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#change-the-vm-settings)
+3. [Start the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#start-the-vm)
+4. [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) 
 
 Remember to increment your IP address each time.
