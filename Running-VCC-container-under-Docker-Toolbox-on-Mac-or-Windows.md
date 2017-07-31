@@ -1,3 +1,9 @@
+**If you want to run VCC containers on a single machine, just install the latest version of Docker for your platform.** If you need to run multi-host VCC environments, then continue reading!
+
+
+***
+
+
 It's actually a bit of a faff because on platforms other than Linux, it's really 
 hard to bridge a container directly to the host's network interface - this is 
 because the containers are running inside a VM, and the hypervisor 
