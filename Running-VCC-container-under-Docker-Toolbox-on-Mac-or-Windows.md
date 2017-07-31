@@ -81,7 +81,7 @@ docker ps
 
 Once the VM has started up, we can set an IP address for the bridged adapter. First, we must decide on an IP addressing scheme.
 
-I will use `192.168.0.xxx` where `xxx` starts at `10` and increments for each new cluster node.
+I will use `192.168.0.xxx` where `xxx` starts at `10` and increments for each new cluster node. The netmask will be `255.255.255.0` (or a `/24` prefix) because only the last octet will change.
 
 > If you are not using your own private network, check with the network admin to make sure you choose IP addresses that will not clash with addresses already in use on the network.
 
