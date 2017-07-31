@@ -140,3 +140,35 @@ docker run -d --net=host --name discovery hpchud/vcc-discovery \
     --listen-client-urls http://192.168.0.10:2379,http://192.168.0.10:4001 \
     --advertise-client-urls http://192.168.0.10:2379,http://192.168.0.10:4001
 ```
+Substitute `192.168.0.10` with the correct IP for your environment.
+
+You can check that the discovery service is running with the command
+
+```
+docker logs discovery
+```
+
+The final line in the log should read along the lines of `ready to serve client requests`.
+
+# Start the head node container
+
+Now we are ready to start the head node container. If we check the help for the image
+
+```
+docker run -it --rm hpchud/vcc-torque --help
+```
+you can see there is an option to manually set the advertised IP address.
+
+Usually VCC will figure out which is the primary network to use, but in our VM we now have 3 interfaces and need to ensure that the correct one is selected every time.
+
+So lets go ahead and use this option to start the head node:
+
+```
+docker run -d --net=host hpchud/vcc-torque \
+    --cluster=test \
+    --storage-host=192.168.0.10 \
+    --storage-port=2379 \
+    --service=headnode \
+    --force-address=192.168.0.10
+````
+
