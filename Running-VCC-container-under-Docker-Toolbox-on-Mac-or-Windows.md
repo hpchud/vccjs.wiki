@@ -65,3 +65,35 @@ Under `Network > Adapter 3` tick the box to enable the Network Adapter.
 Select `Attached to: Bridged Adapter`. In the `Name` dropdown, select the interface you will be using for cluster communication.
 
 Under `Advanced`, set the model to `Intel PRO/1000 MT Desktop` to match the other adapters. Also don't forget to tick the `Cable Connected` tick box.
+
+# Start the VM
+
+Back in the console, start the VM again and check Docker is still working.
+
+```
+docker-machine start default
+```
+```
+docker ps
+```
+
+# Set the IP address for the VM
+
+Once the VM has started up, we can set an IP address for the bridged adapter. First, we must decide on an IP addressing scheme.
+
+I will use `192.168.0.xxx` where `xxx` starts at `10` and increments for each new cluster node.
+
+> If you are not using your own private network, check with the network admin to make sure you choose IP addresses that will not clash with addresses already in use on the network.
+
+Enter the VM's shell
+
+```
+docker-machine ssh
+```
+Create the script to set the IP address on boot up of the VM
+```
+echo "ip addr add 192.168.0.10/24 dev eth2" | sudo tee /var/lib/boot2docker/bootsync.sh
+```
+```
+sudo chmod a+x /var/lib/boot2docker/bootsync.sh
+```
