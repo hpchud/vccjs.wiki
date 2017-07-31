@@ -8,4 +8,4 @@ The best place to start is the [Architecture overview](https://github.com/hpchud
 
 To jump straight into building a container using the VCC, go to [Building a new image](https://github.com/hpchud/vccjs/wiki/Building-a-new-image).
 
-If you are looking to try out or test the VCC, look at the main [README](https://github.com/hpchud/vccjs/blob/master/README.md).
+If you are looking to try out or test the VCC on Linux, look at the main [README](https://github.com/hpchud/vccjs/blob/master/README.md). If you are using Mac or Windows, check out the [Docker Toolbox](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows) instructions.
