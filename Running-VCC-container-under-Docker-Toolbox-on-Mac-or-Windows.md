@@ -97,3 +97,15 @@ echo "ip addr add 192.168.0.10/24 dev eth2" | sudo tee /var/lib/boot2docker/boot
 ```
 sudo chmod a+x /var/lib/boot2docker/bootsync.sh
 ```
+Exit the VM's shell
+```
+exit
+```
+Restart the VM
+```
+docker-machine restart default
+```
+Once the VM has restarted, ping it to ensure that the address is working.
+```
+ping 192.168.0.10
+```
