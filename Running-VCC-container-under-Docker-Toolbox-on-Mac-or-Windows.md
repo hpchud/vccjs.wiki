@@ -40,3 +40,20 @@ Now stop the VM so that we can change it's configuration
 docker-machine stop default
 ```
 
+Find VirtualBox in your Applications folder (or Start Menu) and open the settings for the `default` VM.
+
+## Set the amount of memory to dedicate to the cluster node
+
+Under `System > Motherboard` you can configure how much memory to give to this node.
+
+## Set the number of CPU cores
+
+Under `System > Processor` you can configure how many cores to give to this node.
+
+## How much should I give?
+
+The OS is pretty good at keeping track of things, so if this node will be dedicated to the cluster you can allocate all the resources you have got.
+
+Some people suggest to leave 1 processor core for the host OS. It's up to you.
+
+I like to configure 2GB of RAM per processor core.
