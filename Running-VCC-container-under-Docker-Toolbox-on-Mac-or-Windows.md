@@ -127,4 +127,16 @@ Repeat the configuration so far for each node.
 3. [Start the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#start-the-vm)
 4. [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) 
 
-Remember to increment your IP address each time.
+Remember to increment your IP address each time and check connectivity between nodes using the `ping` command.
+
+# Start the discovery service
+
+The hardest part is now over. On your first node (or whichever node you wish to be the head node), start the discovery service.
+
+We need to tell the discovery service which IP address to use.
+
+```
+docker run -d --net=host --name discovery hpchud/vcc-discovery \
+    --listen-client-urls http://192.168.0.10:2379,http://192.168.0.10:4001 \
+    --advertise-client-urls http://192.168.0.10:2379,http://192.168.0.10:4001
+```
