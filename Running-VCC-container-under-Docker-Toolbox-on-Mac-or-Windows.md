@@ -109,3 +109,9 @@ Once the VM has restarted, ping it to ensure that the address is working.
 ```
 ping 192.168.0.10
 ```
+
+# Repeat for other nodes
+
+Repeat the configuration from [Install Docker Toolbox](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#install-docker-toolbox) to [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) for each node.
+
+Remember to increment your IP address each time.
