@@ -1,4 +1,6 @@
-**If you want to run VCC containers on a single machine, just install the latest version of Docker for your platform.** If you need to run multi-host VCC environments, then continue reading!
+**If you want to run VCC containers on a single machine, just install the latest version of Docker for your platform.**
+
+If you need to run multi-host VCC environments, or set up a cluster using VCC on Mac or Windows, then continue reading!
 
 
 ***
