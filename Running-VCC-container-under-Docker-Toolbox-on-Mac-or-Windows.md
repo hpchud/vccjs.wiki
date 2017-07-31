@@ -50,10 +50,18 @@ Under `System > Motherboard` you can configure how much memory to give to this n
 
 Under `System > Processor` you can configure how many cores to give to this node.
 
-## How much should I give?
+### How much should I give?
 
 The OS is pretty good at keeping track of things, so if this node will be dedicated to the cluster you can allocate all the resources you have got.
 
 Some people suggest to leave 1 processor core for the host OS. It's up to you.
 
 I like to configure 2GB of RAM per processor core.
+
+## Add the bridged network interface
+
+Under `Network > Adapter 3` tick the box to enable the Network Adapter.
+
+Select `Attached to: Bridged Adapter`. In the `Name` dropdown, select the interface you will be using for cluster communication.
+
+Under `Advanced`, set the model to `Intel PRO/1000 MT Desktop` to match the other adapters. Also don't forget to tick the `Cable Connected` tick box.
