@@ -126,9 +126,9 @@ Restart the VM
 ```
 docker-machine restart node1
 ```
-Once the VM has restarted, ping it to ensure that the address is working.
+Once the VM has restarted, check that the address is now set:
 ```
-ping 192.168.0.10
+docker-machine ssh node1 ip addr show dev eth2
 ```
 
 # Repeat for other nodes
