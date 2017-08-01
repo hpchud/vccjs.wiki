@@ -50,7 +50,7 @@ Create a new VM for this node.
 docker-machine create node1
 ```
 
-Each node should have a VM with a different name. Do not use the `default` VM if it exists.
+Each node should have a VM with a different name. Do not use the `default` VM that is created by the Quick Start tool.
 
 Now stop the VM so that we can change it's configuration
 
