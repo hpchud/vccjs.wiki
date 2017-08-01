@@ -164,7 +164,7 @@ Usually VCC will figure out which is the primary network to use, but in our VM w
 So lets go ahead and use this option to start the head node:
 
 ```
-docker run -d --net=host hpchud/vcc-torque \
+docker run -d --net=host --name headnode hpchud/vcc-torque \
     --cluster=test \
     --storage-host=192.168.0.10 \
     --storage-port=2379 \
@@ -172,3 +172,24 @@ docker run -d --net=host hpchud/vcc-torque \
     --force-address=192.168.0.10
 ````
 
+# Enter the head node container
+
+Enter the head node shell using the command
+```
+docker exec -it headnode /bin/bash
+```
+At this point, if we issue `pbsnodes` command it should report along the lines that `the node list is empty`. We are ready to start the workernode containers.
+
+# Start worker node containers
+On each of the other nodes, start the workernode containers.
+The `storage-host` option should point back to the node running discovery. We also need to set the `force-address` option, inserting the IP address of the associated node each time.
+
+For example:
+```
+docker run -d --net=host --name worker1 hpchud/vcc-torque \
+    --cluster=test \
+    --storage-host=192.168.0.10 \
+    --storage-port=2379 \
+    --service=headnode \
+    --force-address=192.168.0.11
+```
