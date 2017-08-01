@@ -142,7 +142,7 @@ Repeat the configuration so far for each node.
 3. [Start the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#start-the-vm)
 4. [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) 
 
-Remember to increment your IP address and VM name each time. Check connectivity between nodes using the `ping` command.
+Remember to increment your IP address and VM name each time.
 
 # Start the discovery service
 
