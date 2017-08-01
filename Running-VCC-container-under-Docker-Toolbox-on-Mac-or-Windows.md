@@ -92,7 +92,7 @@ Back in the console, start the VM again and check Docker is still working.
 docker-machine start node1
 ```
 ```
-docker-machine env node1
+eval $(docker-machine env node1)
 ```
 ```
 docker ps
