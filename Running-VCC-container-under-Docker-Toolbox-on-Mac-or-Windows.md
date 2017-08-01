@@ -36,7 +36,7 @@ In this example we will use the `hpchud/vcc-torque` container image, which is a 
 
 # Install Docker Toolbox
 
-Make sure you have started it once and check Docker is running.
+Check your installation of Docker Toolbox by running the Docker Quick Start Terminal.
 
 ```
 docker ps
