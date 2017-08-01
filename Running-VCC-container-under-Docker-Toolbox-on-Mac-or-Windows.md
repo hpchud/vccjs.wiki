@@ -32,6 +32,8 @@ the network and create our own private subnet on it.
 > one network will be able to spoof their way onto the other, which is usually
 > a bad thing. Check with your friendly network admin.
 
+In this example we will use the `hpchud/vcc-torque` container image, which is a Torque/PBS cluster.
+
 # Install Docker Toolbox
 
 Make sure you have started it once and check Docker is running.
@@ -193,3 +195,9 @@ docker run -d --net=host --name worker1 hpchud/vcc-torque \
     --service=headnode \
     --force-address=192.168.0.11
 ```
+
+# Check worker nodes are registered on the head node
+
+Back on the head node, keep checking the `pbsnodes` command to make sure that all your nodes appear as expected.
+
+Keep in mind that with this method, it is not possible to run a worker node on the same machine as the head node.
