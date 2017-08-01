@@ -44,13 +44,21 @@ docker ps
 
 # Change the VM settings
 
+Create a new VM for this node.
+
+```
+docker-machine create node1
+```
+
+Each node should have a VM with a different name. Do not use the `default` VM if it exists.
+
 Now stop the VM so that we can change it's configuration
 
 ```
-docker-machine stop default
+docker-machine stop node1
 ```
 
-Find VirtualBox in your Applications folder (or Start Menu) and open the settings for the `default` VM.
+Find VirtualBox in your Applications folder (or Start Menu) and open the settings for the new VM.
 
 ## Set the amount of memory to dedicate to the cluster node
 
@@ -81,7 +89,7 @@ Under `Advanced`, set the model to `Intel PRO/1000 MT Desktop` to match the othe
 Back in the console, start the VM again and check Docker is still working.
 
 ```
-docker-machine start default
+docker-machine start node1
 ```
 ```
 docker ps
