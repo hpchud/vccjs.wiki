@@ -203,7 +203,7 @@ docker run -d --net=host --name worker1 --privileged hpchud/vcc-torque \
     --cluster=test \
     --storage-host=192.168.0.10 \
     --storage-port=2379 \
-    --service=headnode \
+    --service=workernode \
     --force-address=192.168.0.11
 ```
 
