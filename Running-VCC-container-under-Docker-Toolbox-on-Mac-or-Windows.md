@@ -104,6 +104,8 @@ Once the VM has started up, we can set an IP address for the bridged adapter. Fi
 
 I will use `192.168.0.xxx` where `xxx` starts at `10` and increments for each new cluster node. The netmask will be `255.255.255.0` (or a `/24` prefix) because only the last octet will change.
 
+This scheme will probably be okay for you too. Check what your current IP address is on your network. If it beings with `192.168.0` then you should use something different for the cluster subnet. Change the third octet to something other than `0` or `1`, for example you might use `192.168.125.xxx`.
+
 > If you are not using your own private network, check with the network admin to make sure you choose IP addresses that will not clash with addresses already in use on the network.
 
 Enter the VM's shell
