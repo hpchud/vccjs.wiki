@@ -177,7 +177,7 @@ Usually VCC will figure out which is the primary network to use, but in our VM w
 So lets go ahead and use this option to start the head node:
 
 ```
-docker run -d --net=host --name headnode hpchud/vcc-torque \
+docker run -d --net=host --name headnode --privileged hpchud/vcc-torque \
     --cluster=test \
     --storage-host=192.168.0.10 \
     --storage-port=2379 \
@@ -199,7 +199,7 @@ The `storage-host` option should point back to the node running discovery. We al
 
 For example:
 ```
-docker run -d --net=host --name worker1 hpchud/vcc-torque \
+docker run -d --net=host --name worker1 --privileged hpchud/vcc-torque \
     --cluster=test \
     --storage-host=192.168.0.10 \
     --storage-port=2379 \
