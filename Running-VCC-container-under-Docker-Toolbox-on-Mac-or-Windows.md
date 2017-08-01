@@ -92,6 +92,9 @@ Back in the console, start the VM again and check Docker is still working.
 docker-machine start node1
 ```
 ```
+docker-machine env node1
+```
+```
 docker ps
 ```
 
@@ -106,7 +109,7 @@ I will use `192.168.0.xxx` where `xxx` starts at `10` and increments for each ne
 Enter the VM's shell
 
 ```
-docker-machine ssh
+docker-machine ssh node1
 ```
 Create the script to set the IP address on boot up of the VM
 ```
@@ -121,7 +124,7 @@ exit
 ```
 Restart the VM
 ```
-docker-machine restart default
+docker-machine restart node1
 ```
 Once the VM has restarted, ping it to ensure that the address is working.
 ```
@@ -137,7 +140,7 @@ Repeat the configuration so far for each node.
 3. [Start the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#start-the-vm)
 4. [Set the IP address for the VM](https://github.com/hpchud/vccjs/wiki/Running-VCC-container-under-Docker-Toolbox-on-Mac-or-Windows#set-the-ip-address-for-the-vm) 
 
-Remember to increment your IP address each time and check connectivity between nodes using the `ping` command.
+Remember to increment your IP address and VM name each time. Check connectivity between nodes using the `ping` command.
 
 # Start the discovery service
 
